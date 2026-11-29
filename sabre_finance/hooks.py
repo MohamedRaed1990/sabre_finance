@@ -273,7 +273,7 @@ fixtures += [
     },
     {
         "doctype": "Role",
-        "filters": [["name", "in", ["Sabre Finance", "Sabre Account Manager", "Sabre Finance Manager"]]]
+	"filters": [["name", "in", ["Sabre Finance", "Sabre Account Manager", "Sabre Finance Manager", "Sabre Finance Viewer", "Sabre Head Of Sales"]]]
     }
 ]
 
@@ -288,14 +288,6 @@ fixtures += [
     {
         "doctype": "Server Script",
         "filters": [["module", "=", "Sabre Finance"]]
-    },
-    {
-        "doctype": "Server Script",
-        "filters": [["name", "in", [
-            "Generate Measurement Calculation",
-            "Generate Payment Schedule",
-            "Auto Calculate Term and Payment Schedule"
-        ]]]
     }
 ]
 
@@ -349,17 +341,28 @@ fixtures += [
     },
     {
         "doctype": "Custom HTML Block",
-        "filters": [["name", "in", ["Chart For Payment In Month", "Chart For Frontline In Month"]]]
+	"filters": [["name", "in", ["Chart For Payment In Month", "Chart For Frontline In Month", "Pending Payments Dashboard"]]]
     }
 ]
+SABRE_FINANCE_DOCTYPES = [
+    "Agency", "Agency Contract", "Contract Incentive Tier",
+    "Agency Contract Payment", "Frontline Incentive Payment",
+    "Zoho Import", "Todd Report Import", "Todd Report Data",
+    "MIDT Import", "MIDT Data", "Sabre Central Segments Import",
+    "Sabre Central Segments Data", "Todd VS Sabre", "Segment Report",
+    "Booking Measurement", "Measurement Calculation Period",
+    "Payment Tracking", "Required Data Item For PT",
+    "Selected Item In PT", "Frontline Incentive",
+]
+
 fixtures += [
     {
         "doctype": "Custom Field",
-        "filters": [["module", "=", "Sabre Finance"]]
+        "filters": [["dt", "in", SABRE_FINANCE_DOCTYPES]]
     },
     {
         "doctype": "Property Setter",
-        "filters": [["module", "=", "Sabre Finance"]]
+        "filters": [["doc_type", "in", SABRE_FINANCE_DOCTYPES]]
     }
 ]
 after_migrate = ["sabre_finance.setup.import_workspace"]
