@@ -93,7 +93,7 @@ def process_todd_import(docname):
                 "service_type": service_type,
                 "sc_code": sc_code,
                 "pseudo_city_pnr": pcc_pnr,
-                "agency_country_code": safe(get_col(row, 3)),
+                #"agency_country_code": safe(get_col(row, 3)),
                 "source": source,
                 "quantity": qty_val
             })
@@ -103,6 +103,7 @@ def process_todd_import(docname):
         wb.close()
 
         doc.status = "Completed"
+        doc.error_log = f"Imported: {imported} | Skipped: {skipped} | Duplicates: {duplicates}"
         doc.save(ignore_permissions=True)
         frappe.db.commit()
 
@@ -115,6 +116,7 @@ def process_todd_import(docname):
 
     except Exception:
         doc.status = "Failed"
+        doc.error_log = frappe.get_traceback()
         doc.save(ignore_permissions=True)
         frappe.db.commit()
         raise
