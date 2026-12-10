@@ -333,7 +333,11 @@ fixtures += [
     },
     {
         "doctype": "Workspace Sidebar",
-        "filters": [["app", "=", "sabre_finance"]]
+        "filters": [["name", "=", "Sabre Finance"]]
+    },
+    {
+        "doctype": "Desktop Icon",
+        "filters": [["name", "in", ["Sabre Finance"]]]
     },
     {
         "doctype": "Report", 
